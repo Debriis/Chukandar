@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bk7necjpptt1x"]
+
+[ext_resource type="AudioStream" uid="uid://cxuhqohflk2bm" path="res://Kevin MacLeod - Pixelland ♫ NO COPYRIGHT 8-bit Music.mp3" id="1_1rdmx"]
+[ext_resource type="Script" uid="uid://c2mx6eqljwhcx" path="res://scenes/backgroundsong.gd" id="2_xsfjv"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=1629112539]
+stream = ExtResource("1_1rdmx")
+autoplay = true
+script = ExtResource("2_xsfjv")

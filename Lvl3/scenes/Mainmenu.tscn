@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://du4t5420rousu"]
+
+[ext_resource type="Texture2D" uid="uid://b1dgg8ov87gff" path="res://Lvl3/assets/CHUKANDAR.png" id="1_agkue"]
+[ext_resource type="Shader" uid="uid://buop6h6587dtp" path="res://Lvl3/scenes/Mainmenu.gdshader" id="2_fm6wf"]
+[ext_resource type="PackedScene" uid="uid://5bvydyt8ay5c" path="res://Lvl3/scenes/main_menu.tscn" id="3_ixhal"]
+[ext_resource type="Texture2D" uid="uid://boyosok684d7n" path="res://Characters/Intro/Sprite-0001.png" id="4_jyjwp"]
+[ext_resource type="Texture2D" uid="uid://brmlof4xxdfhi" path="res://Intro/assets/bhoot.png" id="6_qjq58"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ixhal"]
+shader = ExtResource("2_fm6wf")
+shader_parameter/curvature = 8.0
+shader_parameter/vignette_multiplier = 2.0
+shader_parameter/ca_strength = 2.5
+shader_parameter/blur_strength = 0.5
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hrni"]
+atlas = ExtResource("4_jyjwp")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjq58"]
+atlas = ExtResource("4_jyjwp")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rj3v8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7hrni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qjq58")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoy6g"]
+atlas = ExtResource("6_qjq58")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wku1o"]
+atlas = ExtResource("6_qjq58")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyu80"]
+atlas = ExtResource("6_qjq58")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6at6"]
+atlas = ExtResource("6_qjq58")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqk4t"]
+atlas = ExtResource("6_qjq58")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej8y7"]
+atlas = ExtResource("6_qjq58")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_117yb"]
+atlas = ExtResource("6_qjq58")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwier"]
+atlas = ExtResource("6_qjq58")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_acnpf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoy6g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wku1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyu80")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6at6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aqk4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ej8y7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_117yb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwier")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1249710515]
+
+[node name="Control" type="Control" parent="." unique_id=1810748194]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Main_menu" parent="Control" unique_id=2031300931 instance=ExtResource("3_ixhal")]
+z_index = 100
+layout_mode = 1
+offset_left = 869.0
+offset_top = 445.0
+offset_right = 1345.0
+offset_bottom = 445.0
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2027767332]
+position = Vector2(638, 364)
+texture = ExtResource("1_agkue")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=406988727]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2122854134]
+material = SubResource("ShaderMaterial_ixhal")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=688084044]
+position = Vector2(297.00012, 347)
+scale = Vector2(7, 7)
+sprite_frames = SubResource("SpriteFrames_rj3v8")
+autoplay = "default"
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="." unique_id=1303679841]
+position = Vector2(1020.0001, 144.00003)
+rotation = 3.7227874
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_acnpf")

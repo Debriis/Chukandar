@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cldu4uwmgv1dd"]
+
+[ext_resource type="Texture2D" uid="uid://bwnfie0vdmf01" path="res://Mobile_control/right.png" id="1_4yl5d"]
+[ext_resource type="Script" uid="uid://cxb1suy3541n1" path="res://scenes/mobile_controls.gd" id="1_uvf2r"]
+[ext_resource type="Texture2D" uid="uid://bttcja511qe6g" path="res://Mobile_control/up.png" id="2_uvf2r"]
+[ext_resource type="Texture2D" uid="uid://doc08fcsn03pn" path="res://Mobile_control/left.png" id="3_0l23v"]
+[ext_resource type="Texture2D" uid="uid://d26p1n8j5eywr" path="res://Mobile_control/attack.png" id="4_tix0l"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=752387089]
+script = ExtResource("1_uvf2r")
+
+[node name="right" type="TouchScreenButton" parent="." unique_id=649596123]
+position = Vector2(250, 600)
+scale = Vector2(4, 4)
+texture_normal = ExtResource("1_4yl5d")
+action = "ui_right"
+
+[node name="jump" type="TouchScreenButton" parent="." unique_id=820117762]
+position = Vector2(1000, 580)
+scale = Vector2(4, 4)
+texture_normal = ExtResource("2_uvf2r")
+action = "ui_accept"
+
+[node name="left" type="TouchScreenButton" parent="." unique_id=2007656297]
+position = Vector2(130, 600)
+scale = Vector2(4, 4)
+texture_normal = ExtResource("3_0l23v")
+action = "ui_left"
+
+[node name="attack" type="TouchScreenButton" parent="." unique_id=166591690]
+position = Vector2(1101, 459)
+scale = Vector2(4, 4)
+texture_normal = ExtResource("4_tix0l")
+action = "attack"
+
+[connection signal="pressed" from="right" to="." method="_on_right_pressed"]
+[connection signal="released" from="right" to="." method="_on_right_released"]
+[connection signal="pressed" from="jump" to="." method="_on_jump_pressed"]
+[connection signal="released" from="jump" to="." method="_on_jump_released"]
+[connection signal="pressed" from="left" to="." method="_on_left_pressed"]
+[connection signal="released" from="left" to="." method="_on_left_released"]
+[connection signal="pressed" from="attack" to="." method="_on_attack_pressed"]
+[connection signal="released" from="attack" to="." method="_on_attack_released"]

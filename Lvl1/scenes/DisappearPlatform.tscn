@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://w0csmf3c7vld"]
+
+[ext_resource type="Texture2D" uid="uid://c5uk2mh0f7bad" path="res://Lvl1/assets/tootaplatform.png" id="1_hw8xt"]
+[ext_resource type="Script" uid="uid://cid34dq1a7oia" path="res://Lvl1/scripts/disappear_platform.gd" id="1_s3dq0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s3dq0"]
+atlas = ExtResource("1_hw8xt")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_08k0m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s3dq0")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riick"]
+size = Vector2(16, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s3dq0"]
+size = Vector2(20, 11)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1754063412]
+script = ExtResource("1_s3dq0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1205133674]
+sprite_frames = SubResource("SpriteFrames_08k0m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1089879581]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_riick")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=238456774]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=533562128]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_s3dq0")

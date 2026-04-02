@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://cd6exlufwxty3"]
+
+[ext_resource type="Script" uid="uid://dd72k3qep2hwk" path="res://Intro/scripts/character_body_2d.gd" id="1_f2rnx"]
+[ext_resource type="Texture2D" uid="uid://brmlof4xxdfhi" path="res://Intro/assets/bhoot.png" id="2_je3fh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rqkkk"]
+atlas = ExtResource("2_je3fh")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnoef"]
+atlas = ExtResource("2_je3fh")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dorhp"]
+atlas = ExtResource("2_je3fh")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxjni"]
+atlas = ExtResource("2_je3fh")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrb8r"]
+atlas = ExtResource("2_je3fh")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pealm"]
+atlas = ExtResource("2_je3fh")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwh1j"]
+atlas = ExtResource("2_je3fh")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgvi6"]
+atlas = ExtResource("2_je3fh")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5nx7k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rqkkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnoef")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dorhp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxjni")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrb8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pealm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwh1j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgvi6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2tblf"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=2054559359 groups=["enemy"]]
+collision_layer = 3
+script = ExtResource("1_f2rnx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1665549681]
+sprite_frames = SubResource("SpriteFrames_5nx7k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1845549396]
+position = Vector2(0, 15)
+shape = SubResource("CapsuleShape2D_2tblf")

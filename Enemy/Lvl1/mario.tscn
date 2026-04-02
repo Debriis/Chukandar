@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://q6h6ooahua18"]
+
+[ext_resource type="Script" uid="uid://bq8jchiup31mk" path="res://Enemy/Lvl1/mario.gd" id="1_6yykk"]
+[ext_resource type="Texture2D" uid="uid://bmjqu1hv5glf3" path="res://Lvl1/assets/mario.png" id="1_opvn5"]
+[ext_resource type="Texture2D" uid="uid://cmglhmqmwqik6" path="res://Lvl1/assets/mariodamage.png" id="2_u37hd"]
+[ext_resource type="Texture2D" uid="uid://ci51h7e4cxm4" path="res://Lvl1/assets/Mariostand.png" id="3_sj1tj"]
+[ext_resource type="Shader" uid="uid://d3c5venly46ot" path="res://Enemy/Lvl1/mario.gdshader" id="5_sj1tj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nunqh"]
+atlas = ExtResource("2_u37hd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skmp8"]
+atlas = ExtResource("2_u37hd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wj4lo"]
+atlas = ExtResource("2_u37hd")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibxxt"]
+atlas = ExtResource("3_sj1tj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2ds3"]
+atlas = ExtResource("3_sj1tj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mu5xi"]
+atlas = ExtResource("3_sj1tj")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yykk"]
+atlas = ExtResource("1_opvn5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k6ggd"]
+atlas = ExtResource("1_opvn5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u37hd"]
+atlas = ExtResource("1_opvn5")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sj1tj"]
+atlas = ExtResource("1_opvn5")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wl8xb"]
+atlas = ExtResource("1_opvn5")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1suqe"]
+atlas = ExtResource("1_opvn5")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kcv2w"]
+atlas = ExtResource("1_opvn5")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nunqh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nunqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skmp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wj4lo")
+}],
+"loop": false,
+"name": &"damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ibxxt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2ds3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mu5xi")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yykk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k6ggd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u37hd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sj1tj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wl8xb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1suqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kcv2w")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_skmp8"]
+radius = 6.0
+height = 26.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6yykk"]
+radius = 7.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sj1tj"]
+shader = ExtResource("5_sj1tj")
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=707796938]
+collision_layer = 2
+script = ExtResource("1_6yykk")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=293036660]
+sprite_frames = SubResource("SpriteFrames_nunqh")
+animation = &"damage"
+autoplay = "idle"
+frame = 1
+frame_progress = 0.4354209
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=967145111]
+position = Vector2(-1, 3)
+shape = SubResource("CapsuleShape2D_skmp8")
+
+[node name="DirectionTimer" type="Timer" parent="." unique_id=2089931079]
+
+[node name="AttackRange" type="Area2D" parent="." unique_id=1520888332]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackRange" unique_id=1118786780]
+position = Vector2(-1, 2)
+shape = SubResource("CapsuleShape2D_6yykk")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1800527142]
+material = SubResource("ShaderMaterial_sj1tj")
+offset_left = -14.0
+offset_top = -19.0
+offset_right = 15.0
+offset_bottom = -14.0
+max_value = 80.0
+value = 80.0
+show_percentage = false
+
+[connection signal="timeout" from="DirectionTimer" to="." method="_on_direction_timer_timeout"]
+[connection signal="body_entered" from="AttackRange" to="." method="_on_player_damage_zone_body_entered"]
+[connection signal="body_exited" from="AttackRange" to="." method="_on_attack_range_body_exited"]

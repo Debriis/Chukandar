@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bkyhdiufih5hu"]
+
+[ext_resource type="Script" uid="uid://bmpy4nmlcmdvx" path="res://Lvl1/scripts/spike.gd" id="1_k8n3u"]
+[ext_resource type="Texture2D" uid="uid://bobgoung2bep6" path="res://Lvl1/assets/pin.png" id="2_oaxq6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tlde"]
+atlas = ExtResource("2_oaxq6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8mhbg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0tlde")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_86een"]
+radius = 5.0
+
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_k8n3u"]
+points = PackedVector2Array(0, -9.5, -8, 6.5, 8, 6.5)
+
+[node name="Spike" type="StaticBody2D" unique_id=1775003077]
+script = ExtResource("1_k8n3u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1150704039]
+sprite_frames = SubResource("SpriteFrames_8mhbg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1876853431]
+visible = false
+shape = SubResource("CircleShape2D_86een")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=403537773]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1888305221]
+position = Vector2(0, 1.5)
+shape = SubResource("ConvexPolygonShape2D_k8n3u")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

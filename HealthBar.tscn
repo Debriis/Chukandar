@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bfusb35hhh3sr"]
+
+[ext_resource type="Script" uid="uid://dq2xcoe5m3uqs" path="res://health_bar.gd" id="1_7onog"]
+[ext_resource type="Shader" uid="uid://brq312477sem2" path="res://new_shader.gdshader" id="1_n0c2p"]
+[ext_resource type="Script" uid="uid://xhykrf42kpbr" path="res://progress_bar.gd" id="2_7onog"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kdjhy"]
+shader = ExtResource("1_n0c2p")
+
+[node name="HealthBar" type="CanvasLayer" unique_id=1811404900]
+script = ExtResource("1_7onog")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1043686402]
+material = SubResource("ShaderMaterial_kdjhy")
+offset_right = 103.0
+offset_bottom = 27.0
+value = 100.0
+show_percentage = false
+script = ExtResource("2_7onog")

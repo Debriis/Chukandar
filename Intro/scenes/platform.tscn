@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dny02an5v3ob"]
+
+[ext_resource type="Texture2D" uid="uid://chg8pk3e2y5pj" path="res://Intro/assets/platform.png" id="1_ep4bf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ep4bf"]
+size = Vector2(14, 13)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbjqt"]
+atlas = ExtResource("1_ep4bf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_brk8l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbjqt")
+}],
+"loop": true,
+"name": &"up",
+"speed": 5.0
+}]
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" unique_id=431839250]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=617700330]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_ep4bf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=906857]
+sprite_frames = SubResource("SpriteFrames_brk8l")
+animation = &"up"

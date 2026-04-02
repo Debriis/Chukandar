@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b5mu2qlch3i56"]
+
+[ext_resource type="Texture2D" uid="uid://c5uk2mh0f7bad" path="res://Lvl1/assets/tootaplatform.png" id="1_mqwdb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnben"]
+size = Vector2(16, 5)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" unique_id=491928727]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1518786121]
+texture = ExtResource("1_mqwdb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=248867064]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_dnben")
